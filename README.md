@@ -8,7 +8,7 @@ A simple Python project that implements RSA encryption and decryption manually, 
 
 - صهيب شوقي خير الله دخل الله - sec2
 - محمد حسين محمد حسن - sec4
-- عبدالرحمن محمد عبدالرحمن السيد - sec3
+- عبدالرحمن محمد عبدالرحمن السيد - sec2
 
 ## Requirements
 
