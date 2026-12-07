@@ -6,9 +6,9 @@ A simple Python project that implements RSA encryption and decryption manually, 
 
 ## Team Members
 
-- Suhaib Shawki Khairallah Dakhalallah - sec2
-- Mohamed Hussein Mohamed Hassan - sec4
-- Abdelrahman Mohamed Abdelrahman El-Sayed - sec3
+- صهيب شوقي خير الله دخل الله - sec2
+- محمد حسين محمد حسن - sec4
+- عبدالرحمن محمد عبدالرحمن السيد - sec3
 
 ## Requirements
 
