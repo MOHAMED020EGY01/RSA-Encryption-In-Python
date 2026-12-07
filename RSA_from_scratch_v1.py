@@ -14,7 +14,7 @@ def is_prime(n):
 # 2. Receive p, q and message from terminal
 def get_inputs():
     if len(sys.argv) != 4:
-        print('Usage: py rsa_from_scratch.py p q "message"')
+        print('Usage: py RSA_from_scratch_v1.py p q "message"')
         sys.exit()
 
     try:

@@ -28,7 +28,7 @@ def generate_primes():
 # 3. Receive message from terminal
 def get_inputs():
     if len(sys.argv) != 2:
-        print('Usage: py rsa_from_scratch.py "message"')
+        print('Usage: py RSA_from_scratch_beta_0.1.py "message"')
         sys.exit()
 
     message = sys.argv[1]
