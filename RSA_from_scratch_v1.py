@@ -1,4 +1,6 @@
+
 import sys
+import random
 
 # 1. Validate prime number
 def is_prime(n):
@@ -12,49 +14,41 @@ def is_prime(n):
     return True
 
 
-# 2. Receive p, q and message from terminal
+# 2. Generate random prime numbers
+def generate_primes():
+    while True:
+        p = random.randint(11, 100)
+        q = random.randint(11, 100)
+
+        if p != q and is_prime(p) and is_prime(q):
+            if p * q > 127:
+                return p, q
+
+
+# 3. Receive message from terminal
 def get_inputs():
-    if len(sys.argv) != 4:
-        print('Usage: py rsa_from_scratch.py p q "message"')
+    if len(sys.argv) != 2:
+        print('Usage: py rsa_from_scratch.py "message"')
         sys.exit()
 
-    try:
-        p = int(sys.argv[1])
-        q = int(sys.argv[2])
-    except ValueError:
-        print("Error: p and q must be integers.")
-        sys.exit()
+    message = sys.argv[1]
 
-    message = sys.argv[3]
-
-    if not is_prime(p) or not is_prime(q):
-        print("Error: p and q must be prime.")
-        sys.exit()
-
-    if p == q:
-        print("Error: p and q must be different.")
-        sys.exit()
-
-    if p * q <= 127:
-        print("Error: p * q must be greater than 127.")
-        sys.exit()
-
-    return p, q, message
+    return message
 
 
-# 3. Calculate GCD
+# 4. Calculate GCD
 def gcd(a, b):
     while b:
         a, b = b, a % b
     return a
 
 
-# 4. Calculate Phi
+# 5. Calculate Phi
 def calculate_phi(p, q):
     return (p - 1) * (q - 1)
 
 
-# 5. Choose e
+# 6. Choose e
 def choose_e(phi):
     e = 2
     while e < phi:
@@ -63,12 +57,12 @@ def choose_e(phi):
         e += 1
 
 
-# 6. Calculate d
+# 7. Calculate d
 def calculate_d(e, phi):
     return pow(e, -1, phi)
 
 
-# 7. Generate keys
+# 8. Generate keys
 def generate_keys(p, q):
     n = p * q
     phi = calculate_phi(p, q)
@@ -82,13 +76,13 @@ def generate_keys(p, q):
     return public_key, private_key
 
 
-# 8. Encrypt message
+# 9. Encrypt message
 def encrypt(message, public_key):
     e, n = public_key
     return [pow(ord(char), e, n) for char in message]
 
 
-# 9. Decrypt message
+# 10. Decrypt message
 def decrypt(ciphertext, private_key):
     d, n = private_key
     return "".join(
@@ -97,7 +91,7 @@ def decrypt(ciphertext, private_key):
     )
 
 
-# 10. Display results
+# 11. Display results
 def display_results(public_key, private_key, message):
     encrypted = encrypt(message, public_key)
     decrypted = decrypt(encrypted, private_key)
@@ -111,7 +105,12 @@ def display_results(public_key, private_key, message):
 
 
 # Program Execution
-p, q, message = get_inputs()
+message = get_inputs()
+
+p, q = generate_primes()
+
+print("Generated p:", p)
+print("Generated q:", q)
 
 public_key, private_key = generate_keys(p, q)
 
